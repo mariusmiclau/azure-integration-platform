@@ -1,0 +1,33 @@
+# Dev Environment Configuration
+# Copy to terraform.tfvars and fill in your values
+
+environment   = "dev"
+location      = "uksouth"
+project_name  = "intplatform"
+
+# APIM - Consumption tier for minimal cost in dev
+apim_sku             = "Consumption"
+apim_publisher_name  = "Integration Platform Dev"
+apim_publisher_email = "your-email@example.com"
+
+# Service Bus - Standard tier (Basic doesn't support topics)
+servicebus_sku = "Standard"
+
+# CosmosDB - Autoscale with low max throughput
+cosmosdb_consistency_level = "Session"
+cosmosdb_enable_autoscale  = true
+cosmosdb_max_throughput    = 1000
+
+# Networking - No private endpoints in dev (saves cost)
+enable_private_endpoints = false
+
+# Monitoring
+log_retention_days = 30
+alert_email        = "your-email@example.com"
+enable_grafana     = false
+
+# Tags
+tags = {
+  cost_centre = "development"
+  owner       = "platform-team"
+}
