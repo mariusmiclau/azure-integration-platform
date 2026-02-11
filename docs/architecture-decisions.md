@@ -27,9 +27,8 @@
 **Consequences:**
 - Modules are reusable across environments (dev/staging/prod) with different variable values
 - State management requires Azure Storage backend configuration
-- Team members familiar with ARM/Bicep will need Terraform training
 - HCL is more readable than ARM JSON for complex configurations
-- Multi-cloud portability if needed in future (modules abstract provider specifics)
+- Multi-cloud portability if needed in future
 
 ---
 
@@ -43,7 +42,6 @@
 
 **Consequences:**
 - Dev environments cost near zero when idle
-- Consumption tier lacks some features (VNet integration, built-in cache, developer portal customization)
 - Terraform variable controls tier selection, single code path for all environments
 - Feature parity testing requires occasional staging on Standard tier
 
@@ -55,12 +53,11 @@
 
 **Context:** Azure services need to authenticate to each other. Options: connection strings, service principal secrets, managed identities.
 
-**Decision:** Use System-Assigned Managed Identities for all service-to-service authentication. Connection strings used only where managed identity is not yet supported.
+**Decision:** Use System-Assigned Managed Identities for all service-to-service authentication.
 
 **Consequences:**
 - No secrets to rotate, store, or risk leaking
 - RBAC-based access control for all service interactions
-- Slightly more complex Terraform (role assignments required)
 - Some legacy Azure services may still require connection strings (fallback to Key Vault references)
 
 ---
@@ -76,6 +73,5 @@
 **Consequences:**
 - Flexible schema accommodates different client data structures
 - Autoscale handles variable integration traffic without manual intervention
-- Cost is higher than Table Storage but lower than provisioned fixed throughput
 - Partition key strategy (clientId) ensures even distribution and fast per-client queries
 - TTL automatically purges old transaction records (90 days) and events (180 days)
